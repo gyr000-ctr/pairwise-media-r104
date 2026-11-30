@@ -16,7 +16,7 @@ def _b():
 
 CASES = [
     ("apply", lambda: isinstance(_b().apply('x', 2.0), bool)),
-    ("layers", lambda: (_b().apply('x', 2.0), _b().layers('x'))[1] == 1),
+    ("layers", lambda: (lambda t: (t.apply('x', 2.0), t.layers('x'))[1])(_b()) == 1),
     ("refresh", lambda: (lambda t: (t.apply('x', 2.0), t.tick(1.0), t.apply('x', 5.0), abs(t.remaining('x') - 5.0))[3] < 1e-9)(_b())),
     ("independent", lambda: (lambda t: (t.apply('x', 2.0), t.apply('x', 3.0), abs(t.remaining('x') - 5.0))[2] < 1e-9)(bufftimer.BuffTimer('independent', 3))),
     ("cap", lambda: (lambda t: [t.apply('x', 1.0) for _ in range(6)] and t.layers('x') <= 3)(_b())),
